@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ghost Info - Produtos Exclusivos e Tecnologia">
+    <title>Ghost Info - Produtos</title>
+    <style>
+        :root {
+            --ghost-bg-primary: #1B0F2A;
+            --ghost-bg-secondary: #2E1546;
+            --ghost-bg-highlight: #5B2D8B;
+            --ghost-gold-primary: #D4AF37;
+            --ghost-gold-light: #F2D675;
+            --ghost-text-primary: #F5F3F7;
+            --ghost-text-secondary: #CFC9D6;
+            --ghost-text-muted: #9A8FA8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--ghost-bg-primary);
+            color: var(--ghost-text-primary);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .header {
+            background: var(--ghost-bg-secondary);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            padding: 1rem 2rem;
+        }
+
+        .header nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .menu li {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            border-radius: 6px;
+        }
+
+        .menu li:hover {
+            background: var(--ghost-bg-highlight);
+            color: var(--ghost-gold-light);
+        }
+
+        .icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .icons span {
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .icons span:hover {
+            transform: scale(1.2);
+        }
+
+        .badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--ghost-gold-primary);
+            color: var(--ghost-bg-primary);
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 10px;
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--ghost-text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Products Section */
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--ghost-gold-primary);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--ghost-text-secondary);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: var(--ghost-bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: var(--ghost-bg-highlight);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--ghost-text-primary);
+        }
+
+        .product-description {
+            color: var(--ghost-text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            color: var(--ghost-gold-primary);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-button {
+            background: var(--ghost-gold-primary);
+            color: var(--ghost-bg-primary);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: background 0.3s ease, transform 0.2s ease;
+            width: 100%;
+        }
+
+        .product-button:hover {
+            background: var(--ghost-gold-light);
+            transform: scale(1.02);
+        }
+
+        /* Featured Section */
+        .featured-section {
+            background: var(--ghost-bg-secondary);
+            border-radius: 16px;
+            padding: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .featured-section h2 {
+            color: var(--ghost-gold-primary);
+            margin-bottom: 2rem;
+            text-align: center;
+            font-size: 2.5rem;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .featured-item {
+            background: var(--ghost-bg-primary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 2px solid var(--ghost-bg-highlight);
+        }
+
+        .featured-badge {
+            background: var(--ghost-gold-primary);
+            color: var(--ghost-bg-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .featured-item .product-image {
+            height: 200px;
+        }
+
+        /* Footer Styles */
+        footer {
+            background: #12081E;
+            color: var(--ghost-text-muted);
+            padding: 2rem;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            color: var(--ghost-gold-primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section li:hover {
+            color: var(--ghost-gold-light);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--ghost-text-muted);
+        }
+
+        .contact-item span:first-child {
+            font-size: 1.2rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--ghost-bg-highlight);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: var(--ghost-bg-secondary);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 0;
+                transition: left 0.3s ease;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+            }
+
+            .menu.active {
+                left: 0;
+            }
+
+            .menu li {
+                padding: 1rem;
+                text-align: center;
+                border-bottom: 1px solid var(--ghost-bg-highlight);
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .header {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .icons {
+                gap: 1rem;
+            }
+
+            main {
+                padding: 1rem;
+            }
+
+            .featured-section,
+            .products-grid {
+                padding: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .icons span {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav>
+            <div class="logo">👻 Ghost Info</div>
+            <button class="mobile-menu-btn">☰</button>
+            <ul class="menu">
+                <li><a href="index.html" style="text-decoration: none; color: inherit;">Início</a></li>
+                <li><a href="produtos.html" style="text-decoration: none; color: inherit;">Produtos</a></li>
+                <li><a href="produtos.html#lancamentos" style="text-decoration: none; color: inherit;">Lançamentos</a></li>
+                <li><a href="produtos.html#ofertas" style="text-decoration: none; color: inherit;">Ofertas Exclusivas</a></li>
+                <li><a href="index.html#sobre" style="text-decoration: none; color: inherit;">Sobre</a></li>
+            </ul>
+            <div class="icons">
+                <span>🔍</span>
+                <span>🛒 <span class="badge">2</span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Products Section -->
+        <section id="produtos">
+            <h1 class="section-title">Nossos Produtos</h1>
+            <p class="section-subtitle">Descubra os melhores produtos com a tecnologia mais avançada</p>
+
+            <div class="products-grid" id="lancamentos">
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagens/smartphone-premium/produto.jpg" alt="Smartphone Premium" onerror="this.style.display='none'; this.parentElement.innerHTML='📱'">
+                    </div>
+                    <h3 class="product-title">Smartphone Premium</h3>
+                    <p class="product-description">Última geração com processador octa-core e câmera de alta resolução.</p>
+                    <div class="product-price">R$ 2.999,00</div>
+                    <button class="product-button">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagens/notebook-pro/produto.jpg" alt="Notebook Pro" onerror="this.style.display='none'; this.parentElement.innerHTML='💻'">
+                    </div>
+                    <h3 class="product-title">Notebook Pro</h3>
+                    <p class="product-description">Performance máxima com SSD de 1TB e 16GB de RAM.</p>
+                    <div class="product-price">R$ 4.599,00</div>
+                    <button class="product-button">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagens/headphone-wireless/produto.jpg" alt="Headphone Wireless" onerror="this.style.display='none'; this.parentElement.innerHTML='🎧'">
+                    </div>
+                    <h3 class="product-title">Headphone Wireless</h3>
+                    <p class="product-description">Cancelamento de ruído e até 30 horas de bateria.</p>
+                    <div class="product-price">R$ 599,00</div>
+                    <button class="product-button">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagens/smartwatch-elite/produto.jpg" alt="Smartwatch Elite" onerror="this.style.display='none'; this.parentElement.innerHTML='⌚'">
+                    </div>
+                    <h3 class="product-title">Smartwatch Elite</h3>
+                    <p class="product-description">Monitoramento de saúde e notificações em tempo real.</p>
+                    <div class="product-price">R$ 1.299,00</div>
+                    <button class="product-button">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagens/console-games/produto.jpg" alt="Console de Games" onerror="this.style.display='none'; this.parentElement.innerHTML='🎮'">
+                    </div>
+                    <h3 class="product-title">Console de Games</h3>
+                    <p class="product-description">Jogos em 4K com gráficos impressionantes.</p>
+                    <div class="product-price">R$ 3.499,00</div>
+                    <button class="product-button">Adicionar ao Carrinho</button>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="imagens/camera-4k/produto.jpg" alt="Câmera 4K" onerror="this.style.display='none'; this.parentElement.innerHTML='📷'">
+                    </div>
+                    <h3 class="product-title">Câmera 4K</h3>
+                    <p class="product-description">Capture momentos inesquecíveis com qualidade profissional.</p>
+                    <div class="product-price">R$ 2.199,00</div>
+                    <button class="product-button">Adicionar ao Carrinho</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Section -->
+        <section class="featured-section" id="ofertas">
+            <h2>🔥 Ofertas Exclusivas</h2>
+            <div class="featured-grid">
+                <div class="featured-item">
+                    <span class="featured-badge">-30% OFF</span>
+                    <div class="product-image">
+                        <img src="imagens/kit-smart-home/produto.jpg" alt="Kit Smart Home" onerror="this.style.display='none'; this.parentElement.innerHTML='🏠'">
+                    </div>
+                    <h3 class="product-title">Kit Smart Home</h3>
+                    <p class="product-description">Automatize sua casa com este kit completo.</p>
+                    <div class="product-price">R$ 899,00</div>
+                    <button class="product-button">Aproveitar Oferta</button>
+                </div>
+
+                <div class="featured-item">
+                    <span class="featured-badge">-25% OFF</span>
+                    <div class="product-image">
+                        <img src="imagens/teclado-mecanico/produto.jpg" alt="Teclado Mecânico RGB" onerror="this.style.display='none'; this.parentElement.innerHTML='⌨️'">
+                    </div>
+                    <h3 class="product-title">Teclado Mecânico RGB</h3>
+                    <p class="product-description">Switches mecânicos e iluminação personalizada.</p>
+                    <div class="product-price">R$ 449,00</div>
+                    <button class="product-button">Aproveitar Oferta</button>
+                </div>
+
+                <div class="featured-item">
+                    <span class="featured-badge">LANÇAMENTO</span>
+                    <div class="product-image">
+                        <img src="imagens/tablet-pro/produto.jpg" alt="Tablet Pro 12" onerror="this.style.display='none'; this.parentElement.innerHTML='📲'">
+                    </div>
+                    <h3 class="product-title">Tablet Pro 12"</h3>
+                    <p class="product-description">Tela de alta resolução com suporte a stylus.</p>
+                    <div class="product-price">R$ 2.799,00</div>
+                    <button class="product-button">Pré-venda</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Ghost Info</h3>
+                <ul>
+                    <li><a href="index.html" style="text-decoration: none; color: inherit;">Início</a></li>
+                    <li><a href="produtos.html" style="text-decoration: none; color: inherit;">Produtos</a></li>
+                    <li><a href="index.html#sobre" style="text-decoration: none; color: inherit;">Sobre Nós</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Ajuda</h3>
+                <ul>
+                    <li>Central de Atendimento</li>
+                    <li>Política de Trocas</li>
+                    <li>Envio e Entrega</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span>📧</span>
+                        <span>contato@ghostinfo.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>📱</span>
+                        <span>WhatsApp: (11) 99999-9999</span>
+                    </div>
+                    <div class="contact-item">
+                        <span>🏢</span>
+                        <span>Ghost Info</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Ghost Info. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const menu = document.querySelector('.menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            menu.classList.toggle('active');
+            mobileMenuBtn.textContent = menu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Close menu when clicking on a menu item
+        document.querySelectorAll('.menu li').forEach(item => {
+            item.addEventListener('click', () => {
+                menu.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            });
+        });
+
+        // Cart counter animation
+        const badge = document.querySelector('.badge');
+        let cartCount = 2;
+
+        document.querySelectorAll('.product-button').forEach(button => {
+            button.addEventListener('click', function() {
+                if (this.textContent.includes('Adicionar ao Carrinho') || this.textContent.includes('Aproveitar Oferta') || this.textContent.includes('Pré-venda')) {
+                    cartCount++;
+                    badge.textContent = cartCount;
+                    badge.style.transform = 'scale(1.3)';
+                    setTimeout(() => {
+                        badge.style.transform = 'scale(1)';
+                    }, 200);
+
+                    // Button feedback
+                    const originalText = this.textContent;
+                    this.textContent = '✓ Adicionado!';
+                    this.style.background = '#4CAF50';
+
+                    setTimeout(() => {
+                        this.textContent = originalText;
+                        this.style.background = 'var(--ghost-gold-primary)';
+                    }, 1500);
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.4)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.3)';
+            }
+        });
+
+        // Search icon click effect
+        document.querySelector('.icons span:first-child').addEventListener('click', () => {
+            const searchTerm = prompt('O que você está procurando?');
+            if (searchTerm) {
+                alert(`Buscando por: "${searchTerm}"`);
+            }
+        });
+
+        // Cart icon click effect
+        document.querySelector('.icons span:last-child').addEventListener('click', () => {
+            alert(`Carrinho de compras - ${cartCount} itens`);
+        });
+
+        // Handle URL parameters for search
+        window.addEventListener('load', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const search = urlParams.get('search');
+            if (search) {
+                alert(`Buscando por: "${search}"`);
+            }
+        });
+    </script>
+</body>
+</html>
